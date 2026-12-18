@@ -1,0 +1,225 @@
+{
+  "actorSpecification": 1,
+  "title": "Taiwan Corporate Registry (GCIS) & Supply Chain KYB Lookup (API + MCP)",
+  "fields": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "object",
+    "properties": {
+      "businessAccountingNo": {
+        "type": "string",
+        "title": "Business accounting no",
+        "examples": [
+          "22099131"
+        ],
+        "pattern": "^[0-9]{8}$"
+      },
+      "companyName": {
+        "type": "string",
+        "title": "Company name",
+        "examples": [
+          "台灣積體電路製造股份有限公司"
+        ]
+      },
+      "statusCode": {
+        "type": "string",
+        "title": "Status code",
+        "examples": [
+          "01"
+        ]
+      },
+      "statusOriginal": {
+        "type": "string",
+        "title": "Status original",
+        "examples": [
+          "核准設立"
+        ]
+      },
+      "statusEnglish": {
+        "type": "string",
+        "title": "Status english",
+        "examples": [
+          "Active / Approved"
+        ]
+      },
+      "isActive": {
+        "type": "boolean",
+        "title": "Is active",
+        "examples": [
+          true
+        ]
+      },
+      "capitalStockTwd": {
+        "type": [
+          "integer",
+          "null"
+        ],
+        "title": "Capital stock TWD",
+        "examples": [
+          280500000000
+        ]
+      },
+      "paidInCapitalTwd": {
+        "type": [
+          "integer",
+          "null"
+        ],
+        "title": "Paid in capital TWD",
+        "examples": [
+          259323649700
+        ]
+      },
+      "responsiblePerson": {
+        "type": "string",
+        "title": "Responsible person",
+        "examples": [
+          "魏哲家"
+        ]
+      },
+      "location": {
+        "type": "string",
+        "title": "Location",
+        "examples": [
+          "新竹科學園區新竹市力行六路8號"
+        ]
+      },
+      "registrationAuthority": {
+        "type": "string",
+        "title": "Registration authority",
+        "examples": [
+          "Hsinchu Science Park Bureau, NSTC"
+        ]
+      },
+      "registrationAuthorityOriginal": {
+        "type": "string",
+        "title": "Registration authority original",
+        "examples": [
+          "國家科學及技術委員會新竹科學園區管理局"
+        ]
+      },
+      "setupDateRoc": {
+        "type": "string",
+        "title": "Setup date ROC",
+        "examples": [
+          "0760221"
+        ]
+      },
+      "setupDateIso": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "title": "Setup date ISO",
+        "examples": [
+          "1987-02-21"
+        ],
+        "format": "date"
+      },
+      "lastChangeDateRoc": {
+        "type": "string",
+        "title": "Last change date ROC",
+        "examples": [
+          "1151126"
+        ]
+      },
+      "lastChangeDateIso": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "title": "Last change date ISO",
+        "examples": [
+          "2026-11-26"
+        ],
+        "format": "date"
+      },
+      "retrievedAt": {
+        "type": "string",
+        "title": "Retrieved at",
+        "examples": [
+          "2026-12-18T17:44:57.185Z"
+        ],
+        "format": "date-time"
+      },
+      "businessItems": {
+        "type": "array",
+        "title": "Registered activities",
+        "items": {
+          "type": "object",
+          "properties": {
+            "sequence": {
+              "type": "string"
+            },
+            "code": {
+              "type": "string"
+            },
+            "description": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "sequence",
+            "code",
+            "description"
+          ]
+        }
+      }
+    },
+    "required": [
+      "businessAccountingNo",
+      "companyName",
+      "statusCode",
+      "statusOriginal",
+      "statusEnglish",
+      "isActive",
+      "capitalStockTwd",
+      "paidInCapitalTwd",
+      "responsiblePerson",
+      "location",
+      "registrationAuthority",
+      "registrationAuthorityOriginal",
+      "setupDateRoc",
+      "setupDateIso",
+      "lastChangeDateRoc",
+      "lastChangeDateIso",
+      "retrievedAt"
+    ]
+  },
+  "views": {
+    "overview": {
+      "title": "Overview",
+      "transformation": {
+        "fields": [
+          "businessAccountingNo",
+          "companyName",
+          "statusEnglish",
+          "paidInCapitalTwd",
+          "setupDateIso",
+          "registrationAuthority"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "businessAccountingNo": {
+            "label": "Business accounting no"
+          },
+          "companyName": {
+            "label": "Company name"
+          },
+          "statusEnglish": {
+            "label": "Status english"
+          },
+          "paidInCapitalTwd": {
+            "label": "Paid in capital TWD"
+          },
+          "setupDateIso": {
+            "label": "Setup date ISO"
+          },
+          "registrationAuthority": {
+            "label": "Registration authority"
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "actorSpecification": 1,
+  "name": "taiwan-gcis-kyb",
+  "title": "Taiwan Corporate Registry (GCIS) & Supply Chain KYB Lookup (API + MCP)",
+  "description": "Look up Taiwan suppliers by eight-digit tax ID or Chinese company name. Get GCIS registration status in English, TWD capital, addresses, Gregorian dates and optional registered business activities.",
+  "version": "1.0",
+  "dockerfile": "../Dockerfile",
+  "readme": "../README.md",
+  "minMemoryMbytes": 128,
+  "maxMemoryMbytes": 512,
+  "defaultMemoryMbytes": 256,
+  "input": "./input_schema.json",
+  "output": "./output_schema.json",
+  "storages": {
+    "dataset": "./dataset_schema.json"
+  }
+}

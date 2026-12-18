@@ -1,0 +1,55 @@
+{
+  "schemaVersion": 1,
+  "title": "Taiwan Corporate Registry (GCIS) & Supply Chain KYB Lookup (API + MCP)",
+  "type": "object",
+  "description": "Look up Taiwan suppliers by eight-digit tax ID or Chinese company name. Get GCIS registration status in English, TWD capital, addresses, Gregorian dates and optional registered business activities.",
+  "properties": {
+    "taxIds": {
+      "title": "Tax IDs / BAN",
+      "type": "array",
+      "description": "Preserve all eight digits, including leading zeros. Clear for name-only searches.",
+      "editor": "stringList",
+      "items": {
+        "type": "string"
+      },
+      "prefill": [
+        "22099131",
+        "04541302"
+      ]
+    },
+    "companyNames": {
+      "title": "Company names",
+      "type": "array",
+      "description": "Enter Traditional Chinese keywords such as 台灣積體電路.",
+      "editor": "stringList",
+      "items": {
+        "type": "string"
+      }
+    },
+    "statusFilter": {
+      "title": "Registration status",
+      "type": "string",
+      "description": "01 selects approved companies. ALL searches every published status and can take longer.",
+      "enum": [
+        "01",
+        "ALL"
+      ],
+      "default": "01"
+    },
+    "includeBusinessItems": {
+      "title": "Include registered activities",
+      "type": "boolean",
+      "description": "Request one extra GCIS lookup per company. Missing activity details do not block core results.",
+      "default": false
+    },
+    "maxItems": {
+      "title": "Maximum results",
+      "type": "integer",
+      "description": "Stop after 300 or fewer unique records across the entire run.",
+      "minimum": 1,
+      "maximum": 300,
+      "default": 50
+    }
+  },
+  "required": []
+}
